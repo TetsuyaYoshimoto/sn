@@ -1,0 +1,37 @@
+# 超軽量版 - 最小限のサービスのみ
+FROM alpine:3.18
+
+# 最小限のパッケージのみインストール
+RUN apk add --no-cache \
+    openssh \
+    busybox-extras \
+    shadow \
+    sudo
+
+# SSH設定
+RUN ssh-keygen -A
+RUN echo 'root:vulnerable123' | chpasswd
+RUN sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config
+RUN sed -i 's/#PasswordAuthentication yes/PasswordAuthentication yes/' /etc/ssh/sshd_config
+
+# Discovery用ユーザー作成
+RUN adduser -D -s /bin/ash discovery && \
+    echo 'discovery:discovery123' | chpasswd && \
+    addgroup discovery wheel && \
+    echo '%wheel ALL=(ALL) NOPASSWD: ALL' >> /etc/sudoers
+
+# Telnet設定
+RUN echo "telnet stream tcp nowait root /usr/sbin/telnetd telnetd" > /etc/inetd.conf
+
+# 簡単なWebサーバー（busyboxのhttpd）
+RUN mkdir -p /var/www/html
+COPY index-minimal.html /var/www/html/index.html
+
+# ポート開放（最小限）
+EXPOSE 22 80 23
+
+# 起動スクリプト
+COPY start-minimal.sh /start-minimal.sh
+RUN chmod +x /start-minimal.sh
+
+CMD ["/start-minimal.sh"]

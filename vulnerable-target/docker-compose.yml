@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  vulnerable-target:
+    build: .
+    container_name: vulnerable-target-server
+    ports:
+      - "2222:22"    # SSH
+      - "8080:80"    # HTTP
+      - "2121:21"    # FTP
+      - "2323:23"    # Telnet
+      - "3306:3306"  # MySQL
+    networks:
+      - discovery-network
+    restart: unless-stopped
+    
+  # MID Serverコンテナ（既存のものを参照）
+  mid-server:
+    build: ../mid-linux-container
+    container_name: mid-server
+    networks:
+      - discovery-network
+    depends_on:
+      - vulnerable-target
+    restart: unless-stopped
+
+networks:
+  discovery-network:
+    driver: bridge

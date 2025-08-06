@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vulnerable Target Server</title>
+</head>
+<body>
+    <h1>Vulnerable Target Server for ServiceNow Discovery</h1>
+    <p>This server contains intentional vulnerabilities for testing purposes.</p>
+    
+    <h2>Available Services:</h2>
+    <ul>
+        <li><strong>SSH:</strong> Port 22</li>
+        <li><strong>HTTP:</strong> Port 80</li>
+        <li><strong>FTP:</strong> Port 21</li>
+        <li><strong>Telnet:</strong> Port 23</li>
+        <li><strong>MySQL:</strong> Port 3306</li>
+    </ul>
+    
+    <h2>Test Credentials:</h2>
+    <ul>
+        <li><strong>root:</strong> vulnerable123</li>
+        <li><strong>discovery:</strong> discovery123</li>
+    </ul>
+    
+    <h2>Vulnerable Applications:</h2>
+    <ul>
+        <li><a href="/vulnerable/vulnerable-app.php">Vulnerable PHP App</a></li>
+        <li><a href="/vulnerable/vulnerable-app.php?id=1">SQL Injection Test</a></li>
+        <li><a href="/vulnerable/vulnerable-app.php?name=<script>alert('XSS')</script>">XSS Test</a></li>
+    </ul>
+    
+    <p><em>Warning: This server is intentionally vulnerable. Use only in isolated test environments.</em></p>
+</body>
+</html>

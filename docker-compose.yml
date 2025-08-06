@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  mid-server:
+    image: mid-server:latest
+    container_name: mid-server-container
+    platform: linux/amd64
+    env_file:
+      - mid-linux-container/mid.env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "bash", "check_health.sh"]
+      interval: 5m
+      start_period: 3m
+      retries: 3
+      timeout: 15s
+
+  vulnerable-target:
+    image: vulnerable-target:latest
+    container_name: vulnerable-target
+    ports:
+      - "2222:22"    # SSH
+      - "8080:80"    # HTTP
+      - "2121:21"    # FTP
+      - "2323:23"    # Telnet
+      - "3306:3306"  # MySQL
+    restart: unless-stopped
+
+networks:
+  default:
+    name: servicenow-lab
